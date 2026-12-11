@@ -2,8 +2,8 @@ name: Kaspa Buy
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '30 8 * * Fri'
+  # schedule:
+  #   - cron: '30 8 * * Fri'
 
 jobs:
   run-kaspa-buy:
