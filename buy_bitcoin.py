@@ -21,7 +21,6 @@ def bitcoin_buy():
     print(new_row)
     df = pd.concat([df, pd.DataFrame([new_row])], ignore_index=True)
 
-    df.to_excel(filename, index=False)
+    # df.to_excel(filename, index=False)
 
 bitcoin_buy()
-allocate_earn_funds()

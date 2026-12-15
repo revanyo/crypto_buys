@@ -26,11 +26,15 @@ def get_current_balance(coin):
     }
 
     response = requests.post(api_url, headers=headers, data=payload)
+    body = response.json()
+    if body.get("error"):
+        raise RuntimeError(f"Kraken Balance error: {body['error']}")
+    result = body["result"]
+    print(f"Kraken balances: {result}")
     if coin == "bitcoin":
-        xbtb = (float)(response.json()["result"]["XBT.B"])
-        xxbt = (float)(response.json()["result"]["XXBT"])
-        return xxbt + xbtb
-    current_balance = (float)(response.json()["result"][coin])
+        # Kraken omits assets with a zero balance
+        return float(result.get("XBT.B", 0)) + float(result.get("XXBT", 0))
+    current_balance = float(result[coin])
     return current_balance
 
 
